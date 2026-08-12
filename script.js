@@ -66,8 +66,15 @@ function saveCustomerData() {
 }
 
 function loadCustomerData() {
-  nameInput.value = savedCustomer.name;
-  emailInput.value = savedCustomer.email;
+  nameInput.value = localStorage.getItem("customerName") || "";
+  emailInput.value = localStorage.getItem("customerEmail") || "";
+
+  const savedRequest = localStorage.getItem("requestType");
+
+  if (savedRequest) {
+    requestType.value = savedRequest;
+  }
+}
 
   const savedRequest = localStorage.getItem("requestType");
 
@@ -108,7 +115,8 @@ requestType.addEventListener("change", function () {
 
 pickupInput.addEventListener("change", showRequestSummary);
 nameInput.addEventListener("input", showRequestSummary);
-
+nameInput.addEventListener("input", saveCustomerData);
+emailInput.addEventListener("input", saveCustomerData);
 form.addEventListener("submit", function (event) {
   const nameIsValid = validateName();
   const emailIsValid = validateEmail();
